@@ -1,248 +1,117 @@
-import React, { useState } from "react";
-import "./Veg.css";
-const products = [
+
+import React from "react";
+
+const vegProducts = [
   {
     id: 1,
-    name: "Fresh Tomato",
-    weight: "500 g",
-    price: 25,
-    time: "8 MINS",
-    image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300"
+    name: "Tomato",
+    price: 30,
+    weight: "1 kg",
+    image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400"
   },
   {
     id: 2,
-    name: "Fresh Potato",
+    name: "Potato",
+    price: 40,
     weight: "1 kg",
-    price: 35,
-    time: "8 MINS",
-    image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=300"
+    image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400"
   },
   {
     id: 3,
-    name: "Onion",
+    name: "Carrot",
+    price: 50,
     weight: "1 kg",
-    price: 40,
-    time: "8 MINS",
-    image: "https://images.unsplash.com/photo-1508747703725-719777637510?w=300"
+    image: "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=400"
   },
   {
     id: 4,
-    name: "Fresh Carrot",
+    name: "Broccoli",
+    price: 60,
     weight: "500 g",
-    price: 30,
-    time: "8 MINS",
-    image: "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=300"
+    image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400"
   },
   {
     id: 5,
-    name: "Green Capsicum",
-    weight: "500 g",
-    price: 45,
-    time: "8 MINS",
-    image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=300"
+    name: "Onion",
+    price: 35,
+    weight: "1 kg",
+    image: "https://images.unsplash.com/photo-1508747703725-719777637510?w=400"
   },
   {
     id: 6,
-    name: "Broccoli",
-    weight: "1 piece",
-    price: 55,
-    time: "8 MINS",
-    image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=300"
-  },
-  {
-    id: 7,
-    name: "Cucumber",
+    name: "Capsicum",
+    price: 45,
     weight: "500 g",
-    price: 25,
-    time: "8 MINS",
-    image: "https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=300"
-  },
-  {
-    id: 8,
-    name: "Green Chilli",
-    weight: "250 g",
-    price: 20,
-    time: "8 MINS",
-    image: "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=300"
+    image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400"
   }
 ];
 
-function Veg() {
-  const [cart, setCart] = useState({});
-  const [search, setSearch] = useState("");
-
-  const addItem = (id) => {
-    setCart(prev => ({
-      ...prev,
-      [id]: (prev[id] || 0) + 1
-    }));
-  };
-
-  const removeItem = (id) => {
-    setCart(prev => ({
-      ...prev,
-      [id]: Math.max((prev[id] || 0) - 1, 0)
-    }));
-  };
-
-  const totalItems = Object.values(cart).reduce(
-    (sum, quantity) => sum + quantity, 0
-  );
-
-  const totalPrice = products.reduce(
-    (sum, item) => sum + item.price * (cart[item.id] || 0), 0
-  );
-
-  const filteredProducts = products.filter(item =>
-    item.name.toLowerCase().includes(search.toLowerCase())
-  );
-
+function Veg({ cart, addToCart, decreaseQuantity, setPage }) {
   return (
-    <div className="blinkit-page">
+    <div className="product-page">
 
-      {/* NAVBAR */}
+      <h1>Fresh Vegetables 🥦</h1>
+      <p>Choose your favourite fresh vegetables.</p>
 
-      <header className="blinkit-navbar">
+      <div className="product-container">
 
-        <h1 className="blinkit-logo">
-          blink<span>it</span>
-        </h1>
+        {vegProducts.map(product => {
+          const cartItem = cart.find(
+            item => item.id === product.id
+          );
 
-        <div className="delivery-location">
-          <h3>Delivery in 10 minutes</h3>
-          <p>Hyderabad, Telangana ▼</p>
-        </div>
+          const quantity = cartItem ? cartItem.quantity : 0;
 
-        <input
-          className="blinkit-search"
-          type="text"
-          placeholder="Search for vegetables..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+          return (
+            <div className="product-card" key={product.id}>
 
-        <button className="login-btn">Login</button>
+              <img
+                src={product.image}
+                alt={product.name}
+              />
 
-        <div className="navbar-cart">
-          🛒 My Cart ({totalItems})
-        </div>
+              <h3>{product.name}</h3>
 
-      </header>
+              <p>{product.weight}</p>
 
-      {/* CATEGORY NAVIGATION */}
+              <h4>₹{product.price}</h4>
 
-      <div className="category-navbar">
-        <span>All</span>
-        <span>Vegetables</span>
-        <span>Fruits</span>
-        <span>Dairy</span>
-        <span>Snacks</span>
-        <span>Cold Drinks</span>
-      </div>
+              {quantity === 0 ? (
 
-      {/* BANNER */}
+                <button onClick={() => addToCart(product)}>
+                  Add to Cart
+                </button>
 
-      <section className="blinkit-banner">
-        <div>
-          <h1>Fresh Vegetables</h1>
-          <h2>Farm Fresh, Everyday Fresh!</h2>
-          <p>Get fresh vegetables delivered to your doorstep.</p>
-          <button>Shop Now</button>
-        </div>
-      </section>
+              ) : (
 
-      {/* PRODUCTS */}
+                <div className="quantity-control">
 
-      <section className="product-section">
+                  <button onClick={() => decreaseQuantity(product)}>
+                    -
+                  </button>
 
-        <div className="section-heading">
-          <h2>Vegetables & Herbs</h2>
-          <p>Fresh vegetables at the best prices</p>
-        </div>
+                  <span>{quantity}</span>
 
-        <div className="blinkit-product-grid">
-
-          {filteredProducts.map(item => (
-
-            <div className="blinkit-product-card" key={item.id}>
-
-              <div className="product-image">
-                <span className="delivery-time">{item.time}</span>
-
-                <img src={item.image} alt={item.name} />
-              </div>
-
-              <div className="product-details">
-
-                <h4>{item.name}</h4>
-
-                <p className="product-weight">{item.weight}</p>
-
-                <div className="product-price-row">
-
-                  <h3>₹{item.price}</h3>
-
-                  {cart[item.id] > 0 ? (
-
-                    <div className="add-quantity">
-
-                      <button onClick={() => removeItem(item.id)}>
-                        -
-                      </button>
-
-                      <span>{cart[item.id]}</span>
-
-                      <button onClick={() => addItem(item.id)}>
-                        +
-                      </button>
-
-                    </div>
-
-                  ) : (
-
-                    <button
-                      className="add-btn"
-                      onClick={() => addItem(item.id)}
-                    >
-                      ADD
-                    </button>
-
-                  )}
+                  <button onClick={() => addToCart(product)}>
+                    +
+                  </button>
 
                 </div>
 
-              </div>
+              )}
 
             </div>
+          );
+        })}
 
-          ))}
+      </div>
 
-        </div>
-
-        {filteredProducts.length === 0 && (
-          <p className="empty-message">No vegetables found.</p>
-        )}
-
-      </section>
-
-      {/* CART FOOTER */}
-
-      {totalItems > 0 && (
-
-        <div className="blinkit-cart-footer">
-
-          <div>
-            <h3>{totalItems} Items</h3>
-            <p>₹{totalPrice}</p>
-          </div>
-
-          <button onClick={() => alert("Cart page coming soon!")}>
-            View Cart →
-          </button>
-
-        </div>
-
-      )}
+      <button
+        className="view-cart-button"
+        onClick={() => setPage("cart")}
+      >
+        View Cart 🛒
+      </button>
 
     </div>
   );

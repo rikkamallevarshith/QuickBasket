@@ -1,34 +1,93 @@
-import React, { useState } from "react";
-import Veg from "./Veg";
-import NonVeg from "./NonVeg";
+
+import React from "react";
+import { useSelector, useDispatch } from "react-redux";
+
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+import {
+  addToCart,
+  decreaseQuantity,
+  removeFromCart
+} from "./redux/cartSlice";
+
+import Home from "./Home.jsx";
+import Veg from "./Veg.jsx";
+import NonVeg from "./NonVeg.jsx";
+import Cart from "./Cart.jsx";
+
 import "./App.css";
 
 function App() {
-  const [page, setPage] = useState("veg");
+  const [page, setPage] = React.useState("home");
+
+  const cart = useSelector((state) => state.cart);
+  const dispatch = useDispatch();
+
+  const handleAddToCart = (product) => {
+    dispatch(addToCart(product));
+    toast.success(product.name + " added to cart!");
+  };
+
+  const handleDecrease = (id) => {
+    dispatch(decreaseQuantity(id));
+  };
+
+  const handleRemove = (id) => {
+    dispatch(removeFromCart(id));
+    toast.info("Product removed from cart");
+  };
 
   return (
     <div>
-      <nav className="main-navbar">
-        <h2>QuickBasket 🛒</h2>
+      <ToastContainer position="top-right" autoClose={2000} />
 
-        <div className="nav-buttons">
-          <button
-            className={page === "veg" ? "active" : ""}
-            onClick={() => setPage("veg")}
-          >
-            🥦 Veg
-          </button>
+      <nav className="navbar">
+        <h2>🛒 QuickBasket</h2>
 
-          <button
-            className={page === "nonveg" ? "active" : ""}
-            onClick={() => setPage("nonveg")}
-          >
-            🍗 Non-Veg
+        <div>
+          <button onClick={() => setPage("home")}>Home</button>
+
+          <button onClick={() => setPage("veg")}>Veg</button>
+
+          <button onClick={() => setPage("nonveg")}>Non-Veg</button>
+
+          <button onClick={() => setPage("cart")}>
+            Cart ({cart.reduce((total, item) => total + item.quantity, 0)})
           </button>
         </div>
       </nav>
 
-      {page === "veg" ? <Veg /> : <NonVeg />}
+      {page === "home" && (
+        <Home setPage={setPage} />
+      )}
+
+      {page === "veg" && (
+        <Veg
+          cart={cart}
+          addToCart={handleAddToCart}
+          decreaseQuantity={handleDecrease}
+          setPage={setPage}
+        />
+      )}
+
+      {page === "nonveg" && (
+        <NonVeg
+          cart={cart}
+          addToCart={handleAddToCart}
+          decreaseQuantity={handleDecrease}
+        />
+      )}
+
+      {page === "cart" && (
+        <Cart
+          cart={cart}
+          addToCart={handleAddToCart}
+          decreaseQuantity={handleDecrease}
+          removeFromCart={handleRemove}
+          setPage={setPage}
+        />
+      )}
     </div>
   );
 }
