@@ -14,6 +14,7 @@ import {
 import Home from "./Home.jsx";
 import Veg from "./Veg.jsx";
 import NonVeg from "./NonVeg.jsx";
+import Drinks from "./Drinks.jsx";
 import Cart from "./Cart.jsx";
 
 import "./App.css";
@@ -24,70 +25,142 @@ function App() {
   const cart = useSelector((state) => state.cart);
   const dispatch = useDispatch();
 
+  const totalItems = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  const totalAmount = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  // Add product to cart
   const handleAddToCart = (product) => {
     dispatch(addToCart(product));
-    toast.success(product.name + " added to cart!");
+    toast.success(`${product.name} added to cart`);
   };
 
+  // Decrease product quantity
   const handleDecrease = (id) => {
     dispatch(decreaseQuantity(id));
   };
 
+  // Remove product from cart
   const handleRemove = (id) => {
     dispatch(removeFromCart(id));
     toast.info("Product removed from cart");
   };
 
+  const navigation = [
+    ["home", "Home"],
+    ["veg", "Vegetables"],
+    ["nonveg", "Non-Veg"],
+    ["drinks", "Drinks"]
+  ];
+
   return (
-    <div>
-      <ToastContainer position="top-right" autoClose={2000} />
+    <div className="app-shell">
 
-      <nav className="navbar">
-        <h2>🛒 QuickBasket</h2>
+      <ToastContainer
+        position="top-right"
+        autoClose={1800}
+      />
 
-        <div>
-          <button onClick={() => setPage("home")}>Home</button>
+      {/* HEADER */}
+      <header className="site-header">
 
-          <button onClick={() => setPage("veg")}>Veg</button>
+        <button
+          className="brand"
+          onClick={() => setPage("home")}
+          aria-label="QuickBasket home"
+        >
+          <span className="brand-mark">Q</span>
 
-          <button onClick={() => setPage("nonveg")}>Non-Veg</button>
+          <span>
+            quick<span>basket</span>
+            <small>FRESHNESS, MADE EASY</small>
+          </span>
+        </button>
 
-          <button onClick={() => setPage("cart")}>
-            Cart ({cart.reduce((total, item) => total + item.quantity, 0)})
-          </button>
-        </div>
-      </nav>
+        {/* NAVIGATION */}
+        <nav className="main-nav" aria-label="Main navigation">
 
-      {page === "home" && (
-        <Home setPage={setPage} />
-      )}
+          {navigation.map(([key, label]) => (
+            <button
+              key={key}
+              className={
+                page === key
+                  ? "nav-link active"
+                  : "nav-link"
+              }
+              onClick={() => setPage(key)}
+            >
+              {label}
+            </button>
+          ))}
 
-      {page === "veg" && (
-        <Veg
-          cart={cart}
-          addToCart={handleAddToCart}
-          decreaseQuantity={handleDecrease}
-          setPage={setPage}
-        />
-      )}
+        </nav>
 
-      {page === "nonveg" && (
-        <NonVeg
-          cart={cart}
-          addToCart={handleAddToCart}
-          decreaseQuantity={handleDecrease}
-        />
-      )}
+        {/* CART BUTTON */}
+        <button
+          className="header-cart"
+          onClick={() => setPage("cart")}
+        >
+          <span className="cart-icon">🛒</span>
+          <span>My Cart</span>
+          <b>{totalItems}</b>
+        </button>
 
-      {page === "cart" && (
-        <Cart
-          cart={cart}
-          addToCart={handleAddToCart}
-          decreaseQuantity={handleDecrease}
-          removeFromCart={handleRemove}
-          setPage={setPage}
-        />
-      )}
+      </header>
+
+      {/* PAGE CONTENT */}
+      <main className="page-content">
+
+        {page === "home" && (
+          <Home setPage={setPage} />
+        )}
+
+        {page === "veg" && (
+          <Veg
+            cart={cart}
+            addToCart={handleAddToCart}
+            decreaseQuantity={handleDecrease}
+            setPage={setPage}
+          />
+        )}
+
+        {page === "nonveg" && (
+          <NonVeg
+            cart={cart}
+            addToCart={handleAddToCart}
+            decreaseQuantity={handleDecrease}
+            setPage={setPage}
+          />
+        )}
+
+        {page === "drinks" && (
+          <Drinks
+            cart={cart}
+            addToCart={handleAddToCart}
+            decreaseQuantity={handleDecrease}
+            setPage={setPage}
+          />
+        )}
+
+        {page === "cart" && (
+          <Cart
+            cart={cart}
+            addToCart={handleAddToCart}
+            decreaseQuantity={handleDecrease}
+            removeFromCart={handleRemove}
+            setPage={setPage}
+            totalAmount={totalAmount}
+          />
+        )}
+
+      </main>
+
     </div>
   );
 }

@@ -1,0 +1,32 @@
+/* QuickBasket shared premium design */
+.app-shell { min-height: 100vh; }
+.site-header {
+  height: 82px; padding: 0 clamp(20px, 6vw, 92px); display:flex; align-items:center;
+  justify-content:space-between; gap:28px; background:rgba(255,255,255,.94);
+  border-bottom:1px solid #e8eee7; position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(14px);
+}
+.brand { display:flex; align-items:center; gap:11px; border:0; background:none; padding:0; cursor:pointer;
+  color:#173d28; font-family:Manrope,sans-serif; font-size:21px; font-weight:800; letter-spacing:-.8px; text-align:left; }
+.brand > span:last-child > span { color:#36a45b; }
+.brand small { display:block; color:#8a998d; font:700 8px 'DM Sans',sans-serif; letter-spacing:1.55px; margin-top:1px; }
+.brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:14px;
+  color:white; background:linear-gradient(145deg,#35b967,#168347); font-size:24px; box-shadow:0 6px 15px #16834735; }
+.main-nav { display:flex; align-items:center; gap:8px; }
+.nav-link { border:0; background:transparent; padding:11px 16px; border-radius:10px; color:#66746a;
+  font-size:14px; font-weight:700; cursor:pointer; transition:.2s ease; }
+.nav-link:hover,.nav-link.active { color:#168347; background:#edf8ef; }
+.header-cart { display:flex; align-items:center; gap:9px; padding:11px 15px; border:1px solid #dceade;
+  border-radius:12px; color:#214b30; background:#fff; font-weight:700; cursor:pointer; transition:.2s; }
+.header-cart:hover { border-color:#83c996; transform:translateY(-1px); box-shadow:0 7px 18px #174b2512; }
+.header-cart b { display:grid; place-items:center; min-width:23px; height:23px; padding:0 6px; border-radius:20px;
+  color:#fff; background:#269653; font-size:12px; }
+.cart-icon { font-size:17px; }
+.page-content { min-height:calc(100vh - 82px); }
+@media(max-width:700px) {
+ .site-header { height:auto; min-height:72px; padding:13px 16px; flex-wrap:wrap; gap:10px; }
+ .brand { font-size:18px; }.brand-mark { width:37px;height:37px; }
+ .main-nav { order:3; width:100%; justify-content:center; gap:2px; }
+ .nav-link { padding:9px 12px; font-size:13px; }
+ .header-cart { padding:9px 11px; font-size:13px; }
+}

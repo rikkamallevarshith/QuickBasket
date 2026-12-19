@@ -1,117 +1,86 @@
 
 import React from "react";
+import "./Veg.css";
 
 const vegProducts = [
-  {
-    id: 1,
-    name: "Tomato",
-    price: 30,
-    weight: "1 kg",
-    image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400"
-  },
-  {
-    id: 2,
-    name: "Potato",
-    price: 40,
-    weight: "1 kg",
-    image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400"
-  },
-  {
-    id: 3,
-    name: "Carrot",
-    price: 50,
-    weight: "1 kg",
-    image: "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=400"
-  },
-  {
-    id: 4,
-    name: "Broccoli",
-    price: 60,
-    weight: "500 g",
-    image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400"
-  },
-  {
-    id: 5,
-    name: "Onion",
-    price: 35,
-    weight: "1 kg",
-    image: "https://images.unsplash.com/photo-1508747703725-719777637510?w=400"
-  },
-  {
-    id: 6,
-    name: "Capsicum",
-    price: 45,
-    weight: "500 g",
-    image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400"
-  }
+  { id: 1, name: "Fresh Tomatoes", price: 40, weight: "1 kg", image: "https://images.pexels.com/photos/1327838/pexels-photo-1327838.jpeg?auto=compress&cs=tinysrgb&w=800" },
+  { id: 3, name: "Fresh Carrots", price: 50, weight: "1 kg", image: "https://images.pexels.com/photos/143133/pexels-photo-143133.jpeg?auto=compress&cs=tinysrgb&w=800" },
+  { id: 4, name: "Fresh Broccoli", price: 80, weight: "500 g", image: "https://images.pexels.com/photos/399629/pexels-photo-399629.jpeg?auto=compress&cs=tinysrgb&w=800" },
+  { id: 5, name: "Fresh Bell Peppers", price: 60, weight: "500 g", image: "https://images.pexels.com/photos/594137/pexels-photo-594137.jpeg?auto=compress&cs=tinysrgb&w=800" },
+  { id: 6, name: "Fresh Cauliflower", price: 45, weight: "1 piece", image: "https://images.pexels.com/photos/6316515/pexels-photo-6316515.jpeg?auto=compress&cs=tinysrgb&w=800" },
+  { id: 7, name: "Fresh Cucumbers", price: 30, weight: "1 kg", image: "https://images.pexels.com/photos/2329440/pexels-photo-2329440.jpeg?auto=compress&cs=tinysrgb&w=800" },
+  { id: 8, name: "Fresh Onions", price: 40, weight: "1 kg", image: "https://images.pexels.com/photos/4197447/pexels-photo-4197447.jpeg?auto=compress&cs=tinysrgb&w=800" },
+  { id: 9, name: "Fresh Spinach", price: 25, weight: "1 bunch", image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=800" },
+  { id: 10, name: "Fresh Brinjal", price: 40, weight: "1 kg", image: "https://images.pexels.com/photos/321551/pexels-photo-321551.jpeg?auto=compress&cs=tinysrgb&w=800" }
 ];
 
-function Veg({ cart, addToCart, decreaseQuantity, setPage }) {
+function Veg({ cart = [], addToCart, decreaseQuantity }) {
   return (
-    <div className="product-page">
+    <div className="veg-page">
 
-      <h1>Fresh Vegetables 🥦</h1>
-      <p>Choose your favourite fresh vegetables.</p>
+      <div className="veg-banner">
+        <span className="veg-tag">FRESH & NATURAL</span>
+        <h1>Fresh Vegetables</h1>
+        <p>Farm fresh vegetables delivered to your doorstep.</p>
+      </div>
 
-      <div className="product-container">
+      <div className="veg-heading">
+        <div>
+          <h2>Explore Vegetables</h2>
+          <p>Fresh picks for your everyday meals</p>
+        </div>
+        <span>{vegProducts.length} Products</span>
+      </div>
 
-        {vegProducts.map(product => {
-          const cartItem = cart.find(
-            item => item.id === product.id
-          );
-
+      <div className="veg-grid">
+        {vegProducts.map((product) => {
+          const cartItem = cart.find(item => item.id === product.id);
           const quantity = cartItem ? cartItem.quantity : 0;
 
           return (
-            <div className="product-card" key={product.id}>
+            <div className="veg-card" key={product.id}>
 
-              <img
-                src={product.image}
-                alt={product.name}
-              />
+              <div className="veg-image-box">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                    e.currentTarget.parentElement.classList.add("image-error");
+                  }}
+                />
+                <span className="veg-fresh-label">FRESH</span>
+              </div>
 
-              <h3>{product.name}</h3>
+              <div className="veg-details">
+                <h3>{product.name}</h3>
+                <p className="veg-weight">{product.weight}</p>
 
-              <p>{product.weight}</p>
+                <div className="veg-bottom">
+                  <strong>₹{product.price}</strong>
 
-              <h4>₹{product.price}</h4>
-
-              {quantity === 0 ? (
-
-                <button onClick={() => addToCart(product)}>
-                  Add to Cart
-                </button>
-
-              ) : (
-
-                <div className="quantity-control">
-
-                  <button onClick={() => decreaseQuantity(product)}>
-                    -
-                  </button>
-
-                  <span>{quantity}</span>
-
-                  <button onClick={() => addToCart(product)}>
-                    +
-                  </button>
-
+                  {quantity === 0 ? (
+                    <button
+                      className="veg-add-btn"
+                      onClick={() => addToCart(product)}
+                    >
+                      + ADD
+                    </button>
+                  ) : (
+                    <div className="quantity-control">
+                      <button onClick={() => decreaseQuantity(product.id)}>−</button>
+                      <span>{quantity}</span>
+                      <button onClick={() => addToCart(product)}>+</button>
+                    </div>
+                  )}
                 </div>
-
-              )}
+              </div>
 
             </div>
           );
         })}
-
       </div>
-
-      <button
-        className="view-cart-button"
-        onClick={() => setPage("cart")}
-      >
-        View Cart 🛒
-      </button>
 
     </div>
   );

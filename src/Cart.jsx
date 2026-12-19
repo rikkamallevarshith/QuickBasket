@@ -1,18 +1,46 @@
 
 import React from "react";
 import "./Cart.css";
+import QRCode from "react-qr-code";
 
-function Cart({ cart, decreaseQuantity, addToCart, removeFromCart, setPage }) {
-
-  const totalPrice = cart.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  );
-
+function Cart({
+  cart,
+  decreaseQuantity,
+  addToCart,
+  removeFromCart,
+  setPage,
+  totalAmount
+}) {
   const totalItems = cart.reduce(
     (total, item) => total + item.quantity,
     0
   );
+
+  const upiId = "8639864491-2@ybl";
+  const payeeName = "QuickBasket";
+
+  const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(
+    payeeName
+  )}&am=${Number(totalAmount).toFixed(2)}&cu=INR`;
+
+  const handleDecrease = (item) => {
+    if (item.quantity <= 1) {
+      removeFromCart(item.id);
+    } else {
+      decreaseQuantity(item.id);
+    }
+  };
+
+  const handlePlaceOrder = () => {
+    if (totalAmount <= 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    alert(
+      "Please complete your UPI payment. Order confirmation requires payment verification."
+    );
+  };
 
   return (
     <div className="cart-page">
@@ -22,11 +50,18 @@ function Cart({ cart, decreaseQuantity, addToCart, removeFromCart, setPage }) {
       {cart.length === 0 ? (
 
         <div className="empty-cart">
+          <div style={{ fontSize: "65px", marginBottom: "15px" }}>
+            🛍️
+          </div>
+
           <h2>Your cart is empty!</h2>
-          <p>Add your favourite products to continue shopping.</p>
+
+          <p>
+            Looks like you haven't added anything to your cart yet.
+          </p>
 
           <button onClick={() => setPage("veg")}>
-            Start Shopping
+            Start Shopping →
           </button>
         </div>
 
@@ -36,7 +71,7 @@ function Cart({ cart, decreaseQuantity, addToCart, removeFromCart, setPage }) {
 
           <div className="cart-items">
 
-            {cart.map(item => (
+            {cart.map((item) => (
 
               <div className="cart-item" key={item.id}>
 
@@ -51,17 +86,23 @@ function Cart({ cart, decreaseQuantity, addToCart, removeFromCart, setPage }) {
 
                   <p>{item.weight}</p>
 
-                  <h4>₹{item.price}</h4>
+                  <h4>₹{Number(item.price).toFixed(2)}</h4>
 
                   <div className="quantity-control">
 
-                    <button onClick={() => decreaseQuantity(item)}>
-                      -
+                    <button
+                      onClick={() => handleDecrease(item)}
+                      aria-label={`Decrease ${item.name} quantity`}
+                    >
+                      −
                     </button>
 
                     <span>{item.quantity}</span>
 
-                    <button onClick={() => addToCart(item)}>
+                    <button
+                      onClick={() => addToCart(item)}
+                      aria-label={`Increase ${item.name} quantity`}
+                    >
                       +
                     </button>
 
@@ -71,13 +112,13 @@ function Cart({ cart, decreaseQuantity, addToCart, removeFromCart, setPage }) {
                     className="remove-button"
                     onClick={() => removeFromCart(item.id)}
                   >
-                    Remove
+                    🗑 Remove
                   </button>
 
                 </div>
 
-                <h3>
-                  ₹{item.price * item.quantity}
+                <h3 className="item-total">
+                  ₹{(item.price * item.quantity).toFixed(2)}
                 </h3>
 
               </div>
@@ -88,21 +129,59 @@ function Cart({ cart, decreaseQuantity, addToCart, removeFromCart, setPage }) {
 
           <div className="cart-summary">
 
-            <h2>Order Summary</h2>
+            <h2>🧾 Order Summary</h2>
 
-            <p>Total Products: {totalItems}</p>
+            <p>Total Items: {totalItems}</p>
 
-            <h2>Total Amount: ₹{totalPrice}</h2>
+            <h2>
+              Total Amount: ₹{Number(totalAmount).toFixed(2)}
+            </h2>
+
+            {totalAmount > 0 && (
+
+              <div className="payment-section">
+
+                <h2>💳 Secure UPI Payment</h2>
+
+                <h3>
+                  Scan QR to Pay ₹{Number(totalAmount).toFixed(2)}
+                </h3>
+
+                <div className="qr-container">
+
+                  <QRCode
+                    value={upiLink}
+                    size={200}
+                    level="H"
+                  />
+
+                </div>
+
+                <p>UPI ID: {upiId}</p>
+
+                <p className="payment-note">
+                  Scan using Google Pay, PhonePe, Paytm
+                  or any other UPI app.
+                </p>
+
+                <p className="payment-note">
+                  Payment must be verified before an order
+                  can be confirmed.
+                </p>
+
+              </div>
+
+            )}
 
             <button onClick={() => setPage("veg")}>
-              Continue Shopping
+              ← Continue Shopping
             </button>
 
             <button
               className="checkout-button"
-              onClick={() => alert("Thank you for shopping with QuickBasket!")}
+              onClick={handlePlaceOrder}
             >
-              Place Order
+              Place Order →
             </button>
 
           </div>

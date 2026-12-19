@@ -1,155 +1,22 @@
-
-.cart-page {
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 20px;
-}
-
-.cart-page h1 {
-  text-align: center;
-  color: #218838;
-  margin-bottom: 30px;
-}
-
-.empty-cart {
-  text-align: center;
-  padding: 60px 20px;
-  background: #f5fff5;
-  border-radius: 12px;
-}
-
-.empty-cart h2 {
-  color: #333;
-}
-
-.empty-cart p {
-  color: #666;
-  margin: 15px 0;
-}
-
-.empty-cart button,
-.cart-summary button {
-  background: #218838;
-  color: white;
-  border: none;
-  padding: 12px 22px;
-  border-radius: 6px;
-  cursor: pointer;
-  margin: 8px;
-  font-size: 15px;
-}
-
-.cart-items {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.cart-item {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  padding: 20px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.cart-item img {
-  width: 120px;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.cart-product-details {
-  flex: 1;
-}
-
-.cart-product-details h3 {
-  margin: 5px 0;
-  color: #333;
-}
-
-.cart-product-details p {
-  color: #777;
-}
-
-.cart-product-details h4 {
-  color: #218838;
-  margin: 8px 0;
-}
-
-.quantity-control {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin: 12px 0;
-}
-
-.quantity-control button {
-  background: #218838;
-  color: white;
-  border: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 18px;
-}
-
-.quantity-control span {
-  font-weight: bold;
-  font-size: 16px;
-}
-
-.remove-button {
-  background: #dc3545;
-  color: white;
-  border: none;
-  padding: 8px 15px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.cart-summary {
-  margin-top: 30px;
-  padding: 25px;
-  background: #f5fff5;
-  border-radius: 12px;
-  text-align: right;
-}
-
-.cart-summary h2 {
-  color: #218838;
-  margin: 12px 0;
-}
-
-.cart-summary p {
-  font-size: 17px;
-}
-
-.checkout-button {
-  background: #ff9800 !important;
-}
-
-.cart-summary button:hover,
-.empty-cart button:hover {
-  opacity: 0.85;
-}
-
-@media (max-width: 600px) {
-  .cart-item {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .cart-item img {
-    width: 90px;
-    height: 90px;
-  }
-
-  .cart-summary {
-    text-align: center;
-  }
-}
+ .cart-page { max-width:1100px; width:88%; margin:48px auto 80px; color:#203629; animation:cartAppear .45s ease both; }
+.cart-page > h1 { margin:0 0 30px; text-align:left; color:#1d3926; font:800 clamp(29px,4vw,39px) Manrope,sans-serif; letter-spacing:-1.2px; }
+.empty-cart { max-width:620px; margin:45px auto; padding:55px 25px; text-align:center; border:1px solid #e1eee1; border-radius:22px; background:#fff; box-shadow:0 12px 35px #183b260a; }
+.empty-cart h2 { color:#214b30; font:800 24px Manrope,sans-serif; margin:0 0 10px; }.empty-cart p { color:#829087; font-size:14px; margin-bottom:23px; }
+.empty-cart button,.cart-summary > button { border:0; border-radius:10px; padding:13px 19px; background:#269653; color:white; font-size:13px; font-weight:800; cursor:pointer; transition:.2s; }
+.empty-cart button:hover,.cart-summary > button:hover { background:#167b40; transform:translateY(-2px); }
+.cart-items { display:flex; flex-direction:column; gap:14px; }.cart-item { display:flex; align-items:center; gap:22px; padding:18px; border:1px solid #e5eee4; border-radius:16px; background:#fff; transition:.2s; }
+.cart-item:hover { border-color:#c8e3cc; box-shadow:0 9px 25px #183b260b; }.cart-item img { width:112px;height:105px;object-fit:cover;border-radius:12px;background:#eff5ee; }
+.cart-product-details { flex:1; min-width:0; }.cart-product-details h3 { margin:0 0 5px;color:#243d2b;font:800 16px Manrope,sans-serif; }
+.cart-product-details p { color:#91a096;font-size:12px;margin-bottom:7px; }.cart-product-details h4 { margin:7px 0;color:#218448;font-size:17px; }
+.cart-page .quantity-control { display:flex;align-items:center;gap:12px;margin:10px 0; }.cart-page .quantity-control button { width:29px;height:29px;border:0;border-radius:7px;background:#e8f5e9;color:#188349;font-size:19px;font-weight:800;cursor:pointer; }
+.cart-page .quantity-control span { color:#244b30;font-weight:800; }.remove-button { border:0;background:none;color:#c45a4b;font-size:11px;font-weight:700;cursor:pointer;padding:4px 0; }
+.item-total { color:#218448;font-size:17px;white-space:nowrap; }.cart-summary { margin-top:22px;padding:25px;border:1px solid #e0ece0;border-radius:18px;background:#f0f8ef;text-align:right; }
+.cart-summary h2 { color:#214b30;font:800 20px Manrope,sans-serif;margin:0 0 13px; }.cart-summary > p { color:#718074;font-size:13px;margin:0 0 10px; }.cart-summary > h2:nth-of-type(2) { color:#188349;font-size:24px;margin:15px 0; }
+.cart-summary > button { margin:7px 5px 0; }.cart-summary > .checkout-button { background:#243d2b; }.cart-summary > .checkout-button:hover { background:#142b1b; }
+.payment-section { margin:25px 0;padding:25px;background:#fff;border:1px solid #e1eee1;border-radius:16px;text-align:center; }
+.payment-section h2 { color:#218448;font-size:21px; }.payment-section h3 { color:#415247;font-size:15px;margin:8px 0 17px; }
+.qr-container { display:flex;justify-content:center;width:fit-content;margin:15px auto;padding:16px;border:1px dashed #8fc99b;border-radius:14px;background:#f6fbf5; }
+.qr-container svg { width:190px;height:190px; }.payment-section p { color:#218448;font-size:13px;font-weight:700;margin-top:10px;overflow-wrap:anywhere; }.payment-section .payment-note { color:#829087;font-size:11px;font-weight:400;line-height:1.6; }
+@keyframes cartAppear { from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:translateY(0)} }
+@media(max-width:650px) { .cart-page {width:92%;margin:30px auto}.cart-item {gap:12px;padding:12px;flex-wrap:wrap}.cart-item img {width:86px;height:86px}.cart-product-details h3 {font-size:14px}.item-total {width:100%;text-align:right}.cart-summary {padding:18px 12px;text-align:center}.cart-summary > button {width:100%;margin:6px 0}.qr-container svg {width:165px;height:165px} }
+@media(prefers-reduced-motion:reduce) { .cart-page * {animation:none!important;transition:none!important} }

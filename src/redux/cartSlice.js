@@ -5,7 +5,6 @@ import { createSlice } from "@reduxjs/toolkit";
 const loadCart = () => {
   try {
     const savedCart = localStorage.getItem("quickbasket-cart");
-
     return savedCart ? JSON.parse(savedCart) : [];
   } catch (error) {
     console.error("Unable to load cart:", error);
@@ -20,7 +19,6 @@ const cartSlice = createSlice({
 
   reducers: {
 
-    // Add product
     addToCart: (state, action) => {
       const existingItem = state.find(
         item => item.id === action.payload.id
@@ -36,14 +34,12 @@ const cartSlice = createSlice({
       }
     },
 
-    // Remove product
     removeFromCart: (state, action) => {
       return state.filter(
         item => item.id !== action.payload
       );
     },
 
-    // Increase quantity
     increaseQuantity: (state, action) => {
       const item = state.find(
         item => item.id === action.payload
@@ -54,17 +50,18 @@ const cartSlice = createSlice({
       }
     },
 
-    // Decrease quantity
     decreaseQuantity: (state, action) => {
-      const item = state.find(
+      const index = state.findIndex(
         item => item.id === action.payload
       );
 
-      if (item) {
-        item.quantity -= 1;
+      if (index !== -1) {
+        if (state[index].quantity > 1) {
+          state[index].quantity -= 1;
+        } else {
+          state.splice(index, 1);
+        }
       }
-
-      return state.filter(item => item.quantity > 0);
     }
 
   }

@@ -1,426 +1,209 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-* {
-  margin: 0;
-  padding: 0;
+.nonveg-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 5%;
+  background: #f6faf7;
+  font-family: Arial, sans-serif;
   box-sizing: border-box;
 }
 
-.zepto-page {
-  font-family: 'Inter', sans-serif;
-  background: #f8f7fc;
-  min-height: 100vh;
-  padding-bottom: 100px;
-}
-
-/* Header */
-
-.zepto-header {
+.nonveg-banner {
+  min-height: 210px;
+  padding: 35px 45px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #123d27, #299653);
+  color: white;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  padding: 20px 6%;
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 35px;
 }
 
-.zepto-logo {
-  font-size: 28px;
-  font-weight: 800;
-  color: #5c218a;
-  white-space: nowrap;
-}
-
-.zepto-logo span {
-  color: #ffca28;
-}
-
-.zepto-location strong {
-  font-size: 13px;
-  color: #29202f;
-}
-
-.zepto-location p {
+.nonveg-tag {
   font-size: 12px;
-  color: #888;
-  margin-top: 5px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #d8ffe4;
 }
 
-.zepto-search {
-  flex: 1;
-  max-width: 500px;
-  padding: 15px;
-  border: 1px solid #e8e2ed;
-  border-radius: 12px;
-  background: #f8f6fa;
-  outline: none;
-  font-size: 13px;
-}
-
-.zepto-search:focus {
-  border-color: #7129a8;
-  background: white;
-}
-
-.zepto-login {
-  border: none;
-  background: transparent;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.zepto-cart {
-  background: #5c218a;
-  color: white;
-  padding: 13px 20px;
-  border-radius: 10px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* Banner */
-
-.zepto-banner {
-  margin: 35px auto;
-  width: 88%;
-  min-height: 260px;
-  border-radius: 20px;
-  padding: 40px 55px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: linear-gradient(120deg, #40145e, #7938a5);
-  color: white;
-  overflow: hidden;
-}
-
-.banner-tag {
-  background: #ffca28;
-  color: #38134d;
-  padding: 8px 14px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.banner-content h1 {
+.nonveg-banner h1 {
   font-size: 38px;
-  margin: 20px 0 12px;
+  margin: 15px 0 10px;
 }
 
-.banner-content p {
-  font-size: 14px;
-  color: #eee1f8;
+.nonveg-banner p {
+  font-size: 16px;
+  color: #e4f5e9;
 }
 
-.banner-content button {
-  margin-top: 25px;
-  padding: 13px 25px;
-  background: #ffca28;
-  color: #38134d;
-  border: none;
-  border-radius: 9px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.banner-emoji {
-  font-size: 120px;
-}
-
-/* Categories */
-
-.zepto-category-section {
-  width: 88%;
-  margin: 40px auto;
-}
-
-.zepto-category-section h2 {
-  font-size: 23px;
-  margin-bottom: 20px;
-  color: #29202f;
-}
-
-.zepto-categories {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.zepto-categories button {
-  min-width: 110px;
-  padding: 15px;
-  background: white;
-  border: 1px solid #eee6f3;
-  border-radius: 14px;
-  font-size: 25px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.zepto-categories button span {
-  display: block;
-  font-size: 13px;
-  margin-top: 8px;
-  font-weight: 600;
-}
-
-.zepto-categories button:hover,
-.zepto-categories .category-active {
-  background: #f0e5fa;
-  border: 1px solid #7129a8;
-  color: #5c218a;
-  transform: translateY(-4px);
-}
-
-/* Products */
-
-.zepto-products {
-  width: 88%;
-  margin: 45px auto;
-}
-
-.zepto-title {
+.nonveg-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 25px;
 }
 
-.zepto-title h2 {
+.nonveg-heading h2 {
+  color: #173d28;
   font-size: 25px;
-  color: #29202f;
+  margin: 0;
 }
 
-.zepto-title p {
-  font-size: 13px;
-  color: #888;
-  margin-top: 7px;
+.nonveg-heading p {
+  color: #7b8980;
+  margin-top: 8px;
 }
 
-.zepto-title span {
-  color: #7129a8;
-  font-weight: 700;
-  cursor: pointer;
+.nonveg-heading span {
+  background: #e0f4e6;
+  color: #218b4b;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-weight: bold;
 }
 
-.zepto-grid {
+.nonveg-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 22px;
 }
 
-.zepto-card {
-  background: white;
-  padding: 13px;
-  border-radius: 15px;
-  border: 1px solid #eee9f2;
-  position: relative;
-  transition: 0.3s;
-}
-
-.zepto-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 25px rgba(80,30,110,0.12);
-}
-
-.discount-tag {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  background: #e9f7ed;
-  color: #16833d;
-  padding: 6px 9px;
-  font-size: 10px;
-  font-weight: 800;
-  border-radius: 5px;
-  z-index: 2;
-}
-
-.zepto-image {
-  height: 170px;
-  background: #f7f5f8;
-  border-radius: 12px;
+.nonveg-card {
+  min-width: 0;
   overflow: hidden;
+  background: white;
+  border: 1px solid #e7eee8;
+  border-radius: 16px;
+  transition: .3s;
 }
 
-.zepto-image img {
+.nonveg-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,70,30,.12);
+}
+
+.nonveg-image-box {
+  height: 175px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #edf4ed;
+}
+
+.nonveg-image-box img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: 0.3s;
 }
 
-.zepto-card:hover img {
-  transform: scale(1.06);
+.nonveg-image-box.nonveg-image-error::after {
+  content: "Image unavailable";
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #718078;
 }
 
-.zepto-time {
-  font-size: 10px;
-  background: #f4eef8;
-  color: #67268d;
-  display: inline-block;
-  padding: 6px 9px;
+.nonveg-fresh-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #218b4b;
+  color: white;
+  padding: 6px 10px;
   border-radius: 5px;
-  margin: 12px 0;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: bold;
 }
 
-.zepto-card h3 {
-  font-size: 14px;
-  color: #29202f;
-  min-height: 34px;
+.nonveg-details {
+  padding: 15px;
 }
 
-.zepto-weight {
-  color: #999;
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-.zepto-price {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 17px;
-}
-
-.zepto-price strong {
+.nonveg-details h3 {
   font-size: 16px;
-  color: #29202f;
+  color: #203d2b;
+  margin: 0;
 }
 
-.zepto-price del {
-  display: block;
-  color: #aaa;
-  font-size: 11px;
-  margin-top: 4px;
+.nonveg-weight {
+  font-size: 13px;
+  color: #89948d;
+  margin: 9px 0;
 }
 
-.zepto-add {
-  background: white;
-  border: 1px solid #7129a8;
-  color: #7129a8;
-  padding: 9px 22px;
-  border-radius: 8px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.zepto-add:hover {
-  background: #7129a8;
-  color: white;
-}
-
-.zepto-quantity {
+.nonveg-bottom {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: #7129a8;
-  color: white;
-  padding: 7px 10px;
-  border-radius: 8px;
-}
-
-.zepto-quantity button {
-  border: none;
-  background: transparent;
-  color: white;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.zepto-empty {
-  text-align: center;
-  padding: 40px;
-  color: #777;
-}
-
-/* Bottom Cart */
-
-.zepto-bottom-cart {
-  position: fixed;
-  bottom: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 85%;
-  max-width: 650px;
-  background: #5c218a;
-  color: white;
-  padding: 16px 25px;
-  border-radius: 13px;
-  display: flex;
   justify-content: space-between;
-  align-items: center;
-  z-index: 200;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  gap: 8px;
+  margin-top: 15px;
 }
 
-.zepto-bottom-cart p {
-  margin-top: 5px;
+.nonveg-bottom strong {
+  font-size: 19px;
+  color: #173d28;
 }
 
-.zepto-bottom-cart button {
-  background: #ffca28;
-  color: #38134d;
-  border: none;
-  padding: 12px 22px;
+.nonveg-add-btn {
+  border: 1px solid #219653;
+  background: white;
+  color: #219653;
+  padding: 9px 15px;
   border-radius: 8px;
-  font-weight: 800;
+  font-weight: bold;
   cursor: pointer;
 }
 
-/* Responsive */
-
-@media(max-width: 950px) {
-  .zepto-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .zepto-header {
-    flex-wrap: wrap;
-  }
-
-  .zepto-search {
-    order: 5;
-    max-width: 100%;
-    width: 100%;
-  }
+.nonveg-add-btn:hover {
+  background: #219653;
+  color: white;
 }
 
-@media(max-width: 600px) {
-  .zepto-banner {
-    width: 94%;
-    padding: 25px;
-  }
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #e8f7ed;
+  border: 1px solid #219653;
+  border-radius: 8px;
+  padding: 4px 7px;
+  min-width: 100px;
+}
 
-  .banner-content h1 {
-    font-size: 25px;
-  }
+.quantity-control button {
+  width: 27px;
+  height: 27px;
+  border: none;
+  border-radius: 6px;
+  background: #219653;
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-  .banner-emoji {
-    font-size: 65px;
-  }
+.quantity-control span {
+  color: #173d28;
+  font-size: 16px;
+  font-weight: bold;
+}
 
-  .zepto-products,
-  .zepto-category-section {
-    width: 94%;
-  }
+@media (max-width: 1100px) {
+  .nonveg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
-  .zepto-grid {
+@media (max-width: 650px) {
+  .nonveg-page { padding: 15px; }
+  .nonveg-banner { padding: 25px; }
+  .nonveg-banner h1 { font-size: 28px; }
+  .nonveg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
-
-  .zepto-image {
-    height: 125px;
-  }
-
-  .zepto-card {
-    padding: 9px;
-  }
+  .nonveg-image-box { height: 140px; }
 }
